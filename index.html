@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Helium Machine - YTO Vancouver</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:monospace;background:#111;color:#0f0;padding:20px}
+button{padding:15px;font-size:18px;background:#0f0;border:none;cursor:pointer}
+#log{background:#000;padding:10px;height:300px;overflow:auto;margin-top:20px}
+</style>
+</head>
+<body>
+<h2>📡 HELIUM MACHINE - VANCOUVER</h2>
+<p>ID: YTO2026-VAN-01 | Token: <span id="bal">100</span></p>
+<p>Antenna: Value Village 915MHz | Status: ONLINE</p>
+<button onclick="send()">SEND TO GATEWAY → BLOCKCHAIN</button>
+<div id="log">> System ready...\n> Waiting for Machine data (Figure 1)\n</div>
+<script>
+let b=100;
+function send(){
+ b--; document.getElementById('bal').innerText=b;
+ let h=Math.random().toString(16).substr(2,12);
+ let t=new Date().toLocaleTimeString();
+ document.getElementById('log').innerHTML+=`\n[${t}] TX: Machine -> Gateway\n Payload: temp=${(20+Math.random()*5).toFixed(1)}C\n Block Hash: ${h}... (Fig 11)\n Token Paid:1 Balance:${b} | phi: ${(Math.random()).toFixed(3)}\n`;
+}
+</script>
+</body>
+</html>
